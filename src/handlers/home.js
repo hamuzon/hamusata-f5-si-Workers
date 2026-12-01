@@ -23,6 +23,7 @@ export async function handleHome(request) {
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#2a9d8f">
   <link rel="preload" href="/lang/lang.json" as="fetch" crossorigin>
+  <link rel="preload" as="image" href="/hamusata_399-120.avif" fetchpriority="high" type="image/avif">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,15 +31,29 @@ export async function handleHome(request) {
 
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="/css/mobile-menu.css" />
-  <link rel="stylesheet" href="/css/foldable.css" />
+  <link rel="stylesheet" href="/css/foldable.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="/css/foldable.css"></noscript>
 
-  <!-- Preload non-critical theme CSS -->
-  <link rel="stylesheet" href="/css/dark.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="/css/dark-hc.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="/css/dark-mc.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="/css/light.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="/css/light-hc.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="/css/light-mc.css" media="print" onload="this.media='all'">
+  <!-- Load only the active theme CSS to avoid unused CSS -->
+  <script>
+    (function() {
+      var theme = (document.documentElement.className || '').split(' ')[0];
+      if (theme !== 'dark' && theme !== 'light') theme = 'light';
+      ['/css/' + theme + '.css', '/css/' + theme + '-hc.css', '/css/' + theme + '-mc.css'].forEach(function(href) {
+        var l = document.createElement('link');
+        l.rel = 'stylesheet';
+        l.href = href;
+        l.media = 'print';
+        l.onload = function() { this.media = 'all'; };
+        document.head.appendChild(l);
+      });
+    })();
+  </script>
+  <noscript>
+    <link rel="stylesheet" href="/css/light.css">
+    <link rel="stylesheet" href="/css/light-hc.css">
+    <link rel="stylesheet" href="/css/light-mc.css">
+  </noscript>
 
   <meta name="description" content="HAMUSATA.f5.si のホームページです / This is the homepage of HAMUSATA.f5.si" />
   <meta property="og:title" content="HAMUSATA – ホームページ" />
@@ -93,7 +108,7 @@ export async function handleHome(request) {
       backdrop-filter: blur(16px);
       cursor: pointer;
       z-index: 1002;
-      transition: all 0.18s ease;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
       line-height: 1;
     }
@@ -117,7 +132,11 @@ export async function handleHome(request) {
 
   <header>
     <a href="/" id="home" class="banner-link" aria-label="HAMUSATA ホームへ移動">
-      <img src="/hamusata_399-120.webp" alt="hamusata home banner" width="399" height="120" fetchpriority="high" decoding="async">
+      <picture>
+        <source srcset="/hamusata_399-120.avif" type="image/avif">
+        <source srcset="/hamusata_399-120.webp" type="image/webp">
+        <img src="/hamusata_399-120.webp" alt="hamusata home banner" width="399" height="120" fetchpriority="high" decoding="async">
+      </picture>
     </a>
 
     <button id="menu-toggle" aria-label="メニューを開く">
@@ -304,7 +323,7 @@ export async function handleHome(request) {
       </div>
 
       <div class="work-card">
-          <img src="/Image/sns/x_logo.svg" alt="Twitter(X) icon" loading="lazy" decoding="async">
+          <img src="/Image/sns/x_logo.svg" alt="Twitter(X) icon" loading="lazy" decoding="async" width="158" height="105">
           <h3 data-lang="sns_x_title">Twitter (X)</h3>
           <p data-lang="sns_x_desc">@hamu_sata アカウント</p>
           <a href="/x" data-lang="link_view">見る</a>

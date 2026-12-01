@@ -21,7 +21,7 @@ export async function createHtmlResponse(request, html, options = {}) {
   if (request.headers.get('If-None-Match') === etag) {
     return new Response(null, {
       status: 304,
-      headers: { ETag: etag, 'Cache-Control': 'public, max-age=3600' }
+      headers: { ETag: etag, 'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400' }
     });
   }
 
@@ -30,7 +30,7 @@ export async function createHtmlResponse(request, html, options = {}) {
     headers: {
       'Content-Type': contentType,
       ETag: etag,
-      'Cache-Control': 'public, max-age=3600'
+      'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400'
     }
   });
 }

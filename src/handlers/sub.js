@@ -21,24 +21,35 @@ export async function handleSub(request) {
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#2a9d8f">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Potta+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Potta+One&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/mobile-menu.css">
-<link rel="stylesheet" href="/css/foldable.css">
+<link rel="stylesheet" href="/css/foldable.css" media="print" onload="this.media='all'">
 
 <script>
-  const themeCSS = [
-    "/css/dark.css",
-    "/css/dark-hc.css",
-    "/css/dark-mc.css",
-    "/css/light.css",
-    "/css/light-hc.css",
-    "/css/light-mc.css"
-  ];
-  themeCSS.forEach(href => document.write(\`<link rel="stylesheet" href="\${href}">\`));
+  (function() {
+    var tp = new URLSearchParams(window.location.search).get('theme');
+    var theme = (tp === 'dark' || tp === 'light') ? tp
+      : (localStorage.getItem('site-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    document.documentElement.className = theme;
+    [theme, theme + '-hc', theme + '-mc'].forEach(function(name) {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = '/css/' + name + '.css';
+      l.media = 'print';
+      l.onload = function() { this.media = 'all'; };
+      document.head.appendChild(l);
+    });
+  })();
 </script>
+<noscript>
+  <link rel="stylesheet" href="/css/light.css">
+  <link rel="stylesheet" href="/css/light-hc.css">
+  <link rel="stylesheet" href="/css/light-mc.css">
+</noscript>
 
 <meta name="description" content="HAMUSATA.f5.si のホームページです / This is the homepage of HAMUSATA.f5.si">
 <meta property="og:title" content="HAMUSATA – ホームページ">
@@ -101,7 +112,11 @@ export async function handleSub(request) {
 
 <header>
   <a href="/" id="home" class="banner-link">
-    <img src="/hamusata_399-120.webp" alt="hamusata home banner" width="399" height="120" loading="lazy" decoding="async">
+    <picture>
+      <source srcset="/hamusata_399-120.avif" type="image/avif">
+      <source srcset="/hamusata_399-120.webp" type="image/webp">
+      <img src="/hamusata_399-120.webp" alt="hamusata home banner" width="399" height="120" fetchpriority="high" decoding="async">
+    </picture>
   </a>
 
   <button id="menu-toggle" aria-label="メニューを開く" aria-expanded="false">
@@ -174,10 +189,10 @@ export async function handleSub(request) {
   &copy; <span id="year"></span> <a href="https://github.com/hamuzon">@hamuzon / @hamusata</a> – <span data-lang="footer_reserved">All rights reserved.</span>
 </footer>
 
-<script src="/js/script-sub.js"></script>
-<script src="/js/links-sub.js"></script>
-<script src="/js/lang-switch-sub.js"></script>
-<script src="/js/foldable.js"></script>
+<script src="/js/script-sub.js" defer></script>
+<script src="/js/links-sub.js" defer></script>
+<script src="/js/lang-switch-sub.js" defer></script>
+<script src="/js/foldable.js" defer></script>
 
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
