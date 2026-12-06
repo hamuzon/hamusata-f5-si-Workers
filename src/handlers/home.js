@@ -328,6 +328,13 @@ export async function handleHome(request) {
           <p data-lang="sns_x_desc">@hamu_sata アカウント</p>
           <a href="/x" data-lang="link_view">見る</a>
         </div>
+
+      <div class="work-card">
+        <img src="/icon_120.webp" alt="Karotter icon" loading="lazy" decoding="async" width="158" height="105">
+        <h3 data-lang="sns_karotter_title">Karotter</h3>
+        <p data-lang="sns_karotter_desc">Karotterアカウント</p>
+        <a href="/karotter" target="_blank" rel="noopener noreferrer" data-lang="link_view">見る</a>
+      </div>
     </div>
   </section>
   </main>

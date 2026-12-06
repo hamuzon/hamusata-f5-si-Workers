@@ -30,6 +30,7 @@ const REDIRECTS = new Map([
     ["/go", "/links"],
     ["/link", "/links"],
     ["/mutual_links", "/links"],
+    ["/karotter", "https://karotter.com/profile/hamusata"],
 ]);
 
 export function handleRedirects(request, normalizedPath) {
